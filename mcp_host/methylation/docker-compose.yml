@@ -1,0 +1,15 @@
+services:
+  methylation:
+    platform: linux/amd64  # Force platform compatibility (mac os and arm architecture ...)
+    build:
+      context: ../..
+      dockerfile: mcp_host/methylation/Dockerfile
+    container_name: methylation_${INSTANCE_ID}
+    environment:
+      - MCP_PORT=${MCP_PORT}
+      - INSTANCE_ID=${INSTANCE_ID}
+    ports:
+      - "${MCP_PORT}:${MCP_PORT}"  # MCP server port
+    volumes:
+      - ../../${WORKSPACE_PATH}:/app/workspace:rw  # Shared workspace
+    restart: unless-stopped
